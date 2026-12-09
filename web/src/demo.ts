@@ -63,7 +63,7 @@ function attach(table: string, r: Row) {
 }
 const view = () => db.leads.filter(l => l.statut === 'en_vente').map(l => {
   const o = db.offres.find(x => x.id === l.offre_id)!;
-  return { id: l.id, metier: l.metier, departement: l.departement, source: l.source, collecte_le: l.collecte_le, note_qualite: l.note_qualite, canaux: o.canaux, exclusif: o.exclusif, prix: prixCourant(l), fournisseur_id: l.fournisseur_id };
+  return { id: l.id, metier: l.metier, departement: l.departement, source: l.source, collecte_le: l.collecte_le, note_qualite: l.note_qualite, canaux: o.canaux, exclusif: o.exclusif, prix_depart: o.prix_depart, prix_plancher: o.prix_plancher, baisse_horaire_pct: o.baisse_horaire_pct, prix: prixCourant(l), fournisseur_id: l.fournisseur_id };
 });
 const myOrg = () => db.utilisateurs.find(u => u.id === user)?.organisation_id as string;
 const wallet = (org: string) => db.portefeuilles.find(p => p.organisation_id === org)!;

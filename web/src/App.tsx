@@ -27,10 +27,10 @@ export default function App() {
   return (
     <div className="app">
       <header>
-        <strong>Leads Marketplace</strong>
+        <span className="logo"><i /> Leads Marketplace</span>
         <nav>{liens[org.type].map(([to, t]) => <NavLink key={to} to={to} end={to === '/'}>{t}</NavLink>)}</nav>
         <span className="grow" />
-        <span className="muted">{org.raison_sociale} · {euro(solde)}</span>
+        <span className="muted">{org.raison_sociale}</span><span className="chipwallet">Solde <b>{euro(solde)}</b></span>
         <button className="ghost" onClick={() => supabase.auth.signOut()}>Quitter</button>
       </header>
       {!org.validee && org.type !== 'operateur' && (

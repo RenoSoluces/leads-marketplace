@@ -25,12 +25,25 @@ export default function Auth() {
     }
   }
 
-  if (DEMO) return (
-    <div className="card auth"><h1>Leads Marketplace</h1><p className="muted">Version de démonstration : données fictives, rien n'est enregistré. Choisissez un rôle.</p>
-      <button onClick={() => supabase.auth.signInWithPassword({ email: 'acheteur@demo', password: 'x' })}>Entreprise de rénovation (acheteur)</button>
-      <button onClick={() => supabase.auth.signInWithPassword({ email: 'fournisseur@demo', password: 'x' })}>Fournisseur de leads</button>
-      <button onClick={() => supabase.auth.signInWithPassword({ email: 'op@demo', password: 'x' })}>Opérateur (vous)</button></div>
-  );
+  if (DEMO) {
+    const go = (e: string) => supabase.auth.signInWithPassword({ email: e, password: 'x' });
+    return (
+      <div>
+        <div className="hero">
+          <div className="logo" style={{ justifyContent: 'center' }}><i /> Leads Marketplace</div>
+          <h1>Achetez et vendez des leads rénovation, <em>preuve de consentement incluse</em></h1>
+          <p>Des leads vérifiés, au prix du moment, livrés dans votre CRM. Chaque lead arrive avec sa preuve de consentement.</p>
+          <div className="pillrow"><span>Prix qui baisse chaque heure</span><span>Achats automatiques</span><span>Contestation sous 48 h</span><span>Livraison dans votre CRM</span></div>
+        </div>
+        <div className="roles">
+          <button className="role" onClick={() => go('acheteur@demo')}><h3>Entreprise de rénovation</h3><p>Je cherche des leads : pompe à chaleur, solaire, isolation…</p><span className="go">Voir le catalogue →</span></button>
+          <button className="role" onClick={() => go('fournisseur@demo')}><h3>Fournisseur de leads</h3><p>Je vends mes leads et je suis payé à chaque vente.</p><span className="go">Gérer mes offres →</span></button>
+          <button className="role" onClick={() => go('op@demo')}><h3>Opérateur</h3><p>Je valide les comptes, je contrôle et j'arbitre les litiges.</p><span className="go">Ouvrir l'espace →</span></button>
+        </div>
+        <p className="muted" style={{ textAlign: 'center', marginTop: 30 }}>Version de démonstration : données fictives, rien n'est enregistré.</p>
+      </div>
+    );
+  }
 
   return (
     <form className="card auth" onSubmit={submit}>

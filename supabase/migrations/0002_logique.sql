@@ -203,7 +203,8 @@ end $$;
 -- Catalogue : données non personnelles des leads en vente
 create or replace view catalogue as
   select l.id, l.metier, l.departement, l.source, l.collecte_le, l.note_qualite,
-         o.canaux, o.exclusif, prix_courant(l.id) as prix, l.fournisseur_id
+         o.canaux, o.exclusif, o.prix_depart, o.prix_plancher, o.baisse_horaire_pct,
+         prix_courant(l.id) as prix, l.fournisseur_id
   from leads l join offres o on o.id = l.offre_id
   where l.statut = 'en_vente';
 
