@@ -1,9 +1,10 @@
-import { createClient } from '@supabase/supabase-js';
+import { createClient, SupabaseClient } from '@supabase/supabase-js';
+import { demoClient } from './demo';
 
-export const supabase = createClient(
-  import.meta.env.VITE_SUPABASE_URL ?? 'http://localhost:54321',
-  import.meta.env.VITE_SUPABASE_ANON_KEY ?? 'anon'
-);
+export const DEMO = !!import.meta.env.VITE_DEMO;
+export const supabase: SupabaseClient = DEMO
+  ? demoClient
+  : createClient(import.meta.env.VITE_SUPABASE_URL ?? 'http://localhost:54321', import.meta.env.VITE_SUPABASE_ANON_KEY ?? 'anon');
 
 export type OrgType = 'fournisseur' | 'acheteur' | 'operateur';
 export type Org = { id: string; type: OrgType; raison_sociale: string; validee: boolean };

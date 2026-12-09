@@ -1,5 +1,5 @@
 import { FormEvent, useState } from 'react';
-import { supabase, OrgType } from '../lib';
+import { supabase, OrgType, DEMO } from '../lib';
 import { useSession } from '../session';
 
 export default function Auth() {
@@ -24,6 +24,13 @@ export default function Auth() {
       if (error) setErr(error.message);
     }
   }
+
+  if (DEMO) return (
+    <div className="card auth"><h1>Leads Marketplace</h1><p className="muted">Version de démonstration : données fictives, rien n'est enregistré. Choisissez un rôle.</p>
+      <button onClick={() => supabase.auth.signInWithPassword({ email: 'acheteur@demo', password: 'x' })}>Entreprise de rénovation (acheteur)</button>
+      <button onClick={() => supabase.auth.signInWithPassword({ email: 'fournisseur@demo', password: 'x' })}>Fournisseur de leads</button>
+      <button onClick={() => supabase.auth.signInWithPassword({ email: 'op@demo', password: 'x' })}>Opérateur (vous)</button></div>
+  );
 
   return (
     <form className="card auth" onSubmit={submit}>
