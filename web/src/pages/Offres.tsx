@@ -33,7 +33,7 @@ export default function Offres() {
         <input placeholder="Prix plancher (€)" value={f.plancher} onChange={e => setF({ ...f, plancher: e.target.value })} required />
         <input placeholder="Baisse par heure (%)" value={f.baisse} onChange={e => setF({ ...f, baisse: e.target.value })} required />
       </div>
-      <div className="chips">{CANAUX.map(c => <label key={c}><input type="checkbox" checked={f.canaux.includes(c)} onChange={() => toggle(c)} /> {c}</label>)}</div>
+      <div className="muted" style={{ marginTop: 8 }}>Canaux d'acquisition</div><div className="chips">{CANAUX.map(c => <label key={c}><input type="checkbox" checked={f.canaux.includes(c)} onChange={() => toggle(c)} /> {c}</label>)}</div>
       <label><input type="checkbox" checked={f.excl} onChange={e => setF({ ...f, excl: e.target.checked })} /> Vente exclusive</label>{' '}
       <button>Créer l'offre</button>
     </form>

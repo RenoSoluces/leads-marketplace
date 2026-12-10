@@ -7,7 +7,7 @@ const id = () => crypto.randomUUID();
 const ORG = { op: 'o-op', four: 'o-four', ach: 'o-ach' };
 const db: Record<string, Row[]> = {
   organisations: [
-    { id: ORG.op, type: 'operateur', raison_sociale: 'Opérateur', siret: null, validee: true },
+    { id: ORG.op, type: 'operateur', raison_sociale: 'Administration', siret: null, validee: true },
     { id: ORG.four, type: 'fournisseur', raison_sociale: 'Média Énergie', siret: '81234567800012', validee: true },
     { id: ORG.ach, type: 'acheteur', raison_sociale: 'Reno Soluces', siret: '90123456700011', validee: true },
     { id: 'o-ach2', type: 'acheteur', raison_sociale: 'Isol Sud Rénovation', siret: '85555555500019', validee: false },
@@ -145,7 +145,7 @@ export const demoClient: any = {
   auth: {
     getSession: () => Promise.resolve({ data: { session: sess() } }),
     onAuthStateChange: (cb: any) => { listeners.push(cb); return { data: { subscription: { unsubscribe() {} } } }; },
-    signInWithPassword: ({ email }: { email: string }) => { user = email.startsWith('op') ? 'u-op' : email.startsWith('four') ? 'u-four' : 'u-ach'; listeners.forEach(l => l('SIGNED_IN', sess())); return Promise.resolve({ error: null }); },
+    signInWithPassword: ({ email }: { email: string }) => { user = /^(admin|op)/.test(email) ? 'u-op' : /^(vendeur|four)/.test(email) ? 'u-four' : 'u-ach'; listeners.forEach(l => l('SIGNED_IN', sess())); return Promise.resolve({ error: null }); },
     signUp: () => Promise.resolve({ error: null }),
     signOut: () => { user = null; listeners.forEach(l => l('SIGNED_OUT', null)); return Promise.resolve({}); },
   },

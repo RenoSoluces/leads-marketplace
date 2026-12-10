@@ -221,6 +221,11 @@ alter table organisations enable row level security;
 alter table utilisateurs enable row level security;
 create policy utilisateur_propre on utilisateurs for select using (id = auth.uid());
 
+create policy operateur_lit_offres on offres for select using (est_operateur());
+create policy operateur_lit_mouvements on mouvements for select using (est_operateur());
+create policy operateur_lit_commandes on commandes for select using (est_operateur());
+create policy operateur_lit_ordres on ordres_permanents for select using (est_operateur());
+
 grant select on catalogue to authenticated;
 grant execute on function deposer_lead, acheter_lead, contester_vente, trancher_litige, crediter_portefeuille to authenticated;
 revoke execute on function _acheter, comptabiliser_ventes, executer_ordres_permanents from public, authenticated;

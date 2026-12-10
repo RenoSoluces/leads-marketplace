@@ -10,7 +10,7 @@ import Ordres from './pages/Ordres';
 import Offres from './pages/Offres';
 import Deposer from './pages/Deposer';
 import Ventes from './pages/Ventes';
-import Operateur from './pages/Operateur';
+import Admin from './pages/Admin';
 
 export default function App() {
   const { session, org, solde, loading } = useSession();
@@ -20,9 +20,9 @@ export default function App() {
   const liens: Record<string, [string, string][]> = {
     acheteur: [['/', 'Catalogue'], ['/leads', 'Mes leads'], ['/ordres', 'Ordres permanents'], ['/integrations', 'Intégrations'], ['/portefeuille', 'Portefeuille']],
     fournisseur: [['/', 'Mes offres'], ['/deposer', 'Déposer des leads'], ['/ventes', 'Mes ventes'], ['/portefeuille', 'Portefeuille']],
-    operateur: [['/', 'Opérateur'], ['/portefeuille', 'Portefeuille']],
+    operateur: [],
   };
-  const home = org.type === 'acheteur' ? <Catalogue /> : org.type === 'fournisseur' ? <Offres /> : <Operateur />;
+  const home = org.type === 'acheteur' ? <Catalogue /> : org.type === 'fournisseur' ? <Offres /> : <Admin />;
 
   return (
     <div className="app">
@@ -30,7 +30,7 @@ export default function App() {
         <span className="logo"><i /> Leads Marketplace</span>
         <nav>{liens[org.type].map(([to, t]) => <NavLink key={to} to={to} end={to === '/'}>{t}</NavLink>)}</nav>
         <span className="grow" />
-        <span className="muted">{org.raison_sociale}</span><span className="chipwallet">Solde <b>{euro(solde)}</b></span>
+        <span className="muted">{org.raison_sociale}</span><span className="role-badge">{org.type === 'operateur' ? 'Admin' : org.type === 'fournisseur' ? 'Vendeur' : 'Acheteur'}</span>{org.type !== 'operateur' && <span className="chipwallet">Solde {euro(solde)}</span>}
         <button className="ghost" onClick={() => supabase.auth.signOut()}>Quitter</button>
       </header>
       {!org.validee && org.type !== 'operateur' && (
@@ -48,7 +48,7 @@ export default function App() {
             <Route path="/deposer" element={<Deposer />} />
             <Route path="/ventes" element={<Ventes />} />
           </>}
-          <Route path="/portefeuille" element={<Portefeuille />} />
+          {org.type !== 'operateur' && <Route path="/portefeuille" element={<Portefeuille />} />}
           <Route path="*" element={<Navigate to="/" />} />
         </Routes>
       </main>
